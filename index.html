@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roy & Trivena | Wedding Invitation</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #ffffff;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 50px 25px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      font-weight: normal;
+      letter-spacing: 2px;
+      color: #bfa76a;
+    }
+
+    h1 { font-size: 42px; }
+    h2 { font-size: 28px; margin-top: 60px; }
+
+    p { text-align: center; }
+
+    .divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(to right, #e6d8a3, #bfa76a);
+      margin: 25px auto;
+    }
+
+    /* COVER */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #ffffff, #f8f6f1);
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .time-box {
+      border: 1px solid #bfa76a;
+      padding: 15px 20px;
+      min-width: 70px;
+    }
+
+    .time-box h3 {
+      margin: 0;
+      font-size: 26px;
+      color: #bfa76a;
+    }
+
+    .section { margin-top: 70px; }
+
+    /* RSVP BUTTON */
+    .rsvp-btn {
+      display: inline-block;
+      margin: 30px auto;
+      padding: 14px 30px;
+      border: 1px solid #bfa76a;
+      color: #bfa76a;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .rsvp-btn:hover {
+      background: #bfa76a;
+      color: #fff;
+    }
+
+    /* MUSIC BUTTON */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      border: 1px solid #bfa76a;
+      background: #fff;
+      color: #bfa76a;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bg-music" loop>
+    <source src="youre-still-the-one.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- COVER -->
+  <section class="cover">
+    <h1>Roy & Trivena</h1>
+    <div class="divider"></div>
+    <p>Wedding Invitation</p>
+    <p>Friday, June 26th, 2026</p>
+  </section>
+
+  <div class="container">
+
+    <p>With great joy and gratitude to God,</p>
+
+    <p><em>
+      “So they are no longer two, but one flesh.<br>
+      Therefore what God has joined together, let no one separate.”<br>
+      <strong>Matthew 19:6</strong>
+    </em></p>
+
+    <p><strong>Roy Alfredo Marselino Rengkung</strong><br>&<br>
+       <strong>Trivena Injili Rambing</strong></p>
+
+    <p>
+      Son of the late Jemmy Boy Rengkung & the late Djeity Jenny Taroreh<br>
+      Daughter of the late Rudy Rambing & Arni Anekke Winokan
+    </p>
+
+    <!-- COUNTDOWN -->
+    <h2>Counting Down to Our Big Day</h2>
+    <div class="divider"></div>
+
+    <div class="countdown">
+      <div class="time-box"><h3 id="days">0</h3>Days</div>
+      <div class="time-box"><h3 id="hours">0</h3>Hours</div>
+      <div class="time-box"><h3 id="minutes">0</h3>Minutes</div>
+      <div class="time-box"><h3 id="seconds">0</h3>Seconds</div>
+    </div>
+
+    <!-- EVENT -->
+    <div class="section">
+      <h2>Wedding Ceremony & Reception</h2>
+      <div class="divider"></div>
+
+      <p><strong>Friday, June 26th, 2026</strong></p>
+      <p>Holy Matrimony – 10:00 AM (WITA)</p>
+      <p>Wedding Reception – 04:00 PM (WITA)</p>
+      <p><strong>Aula Koronka</strong></p>
+    </div>
+
+    <!-- RSVP -->
+    <div class="section">
+      <h2>RSVP</h2>
+      <div class="divider"></div>
+
+      <p>Please confirm your attendance by clicking the button below:</p>
+
+      <p style="text-align:center;">
+        <a class="rsvp-btn"
+           href="https://wa.me/628XXXXXXXXXX?text=Dear%20Roy%20%26%20Trivena,%0AI%20would%20like%20to%20confirm%20my%20attendance%20for%20your%20wedding.%0AName:%0AAttending:%20Yes/No"
+           target="_blank">
+           RSVP via WhatsApp
+        </a>
+      </p>
+    </div>
+
+    <div class="footer">
+      <p>With love,</p>
+      <p><strong>Roy & Trivena</strong></p>
+    </div>
+
+  </div>
+
+  <!-- MUSIC BUTTON -->
+  <button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+  <!-- SCRIPT -->
+  <script>
+    const weddingDate = new Date("June 26, 2026 10:00:00").getTime();
+    const music = document.getElementById("bg-music");
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        music.play();
+        isPlaying = true;
+      } else {
+        music.pause();
+        isPlaying = false;
+      }
+    }
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const d = weddingDate - now;
+
+      document.getElementById("days").innerText = Math.floor(d / (1000*60*60*24));
+      document.getElementById("hours").innerText = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+      document.getElementById("minutes").innerText = Math.floor((d%(1000*60*60))/(1000*60));
+      document.getElementById("seconds").innerText = Math.floor((d%(1000*60))/1000);
+    }, 1000);
+  </script>
+
+</body>
+</html>
